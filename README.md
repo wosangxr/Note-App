@@ -1,16 +1,55 @@
-แอปโน็ต
+# โน้ตประจำวัน
 
-# Note App
+แอปจดโน้ตสำหรับ Android และ iOS โน้ตเรียงตามวันเหมือนปฏิทินฉีก และได้สีของวันที่เขียน
 
-This is a React Native Note Application built with SQLite.
+<p>
+  <img src="docs/list.png" width="230" alt="หน้ารวมโน้ต แยกตามวัน">
+  <img src="docs/checklist.png" width="230" alt="โน้ตแบบรายการติ๊ก">
+  <img src="docs/dark.png" width="230" alt="หน้ารวมโน้ตในโหมดมืด">
+</p>
 
-## Features
-- Create, Read, Update, Delete notes.
-- Data stored locally using SQLite.
+## เริ่มใช้
 
-## Getting Started
-To run the app:
+ต้องมี Node.js 22.13 ขึ้นไป
+
 ```bash
 npm install
 npx expo start
+```
+
+สแกน QR ด้วยแอป Expo Go ที่รองรับ SDK 58 หรือกด `w` เพื่อเปิดในเบราว์เซอร์
+
+## ใช้งาน
+
+- **เขียน:** บันทึกให้เอง ไม่ต้องกดปุ่ม และไม่ต้องตั้งชื่อ
+- **รายการติ๊ก:** ปุ่มซ้ายล่างในหน้าเขียน สลับกับข้อความธรรมดาได้
+- **ปักหมุด แชร์ ทิ้ง:** กดโน้ตค้างไว้ หรือใช้ปุ่มในหน้าเขียน
+- **ถังขยะ:** กู้คืนได้ภายใน 30 วัน
+- **สำรอง:** เมนู ⋯ แล้วเลือก "สำรองโน้ตเป็นไฟล์"
+
+> โน้ตเก็บใน SQLite ของเครื่องนี้ที่เดียว ลบแอปแล้วหายหมด ควรสำรองก่อนเปลี่ยนเครื่อง
+
+## สร้างไฟล์ APK
+
+```bash
+npx eas-cli build -p android --profile preview
+```
+
+ต้องมีบัญชี Expo ที่เข้าถึงโปรเจกต์ใน `app.json` ได้
+
+## พัฒนา
+
+| คำสั่ง | ทำอะไร |
+|---|---|
+| `npm test` | ทดสอบฐานข้อมูล การบันทึก การค้นหา และไฟล์สำรอง |
+| `npm run lint` | ตรวจโค้ด |
+| `npm run doctor` | ตรวจเวอร์ชันแพ็กเกจของ Expo |
+
+```text
+App.js              เปิดฐานข้อมูลและสลับหน้า
+src/ListScreen.js   หน้ารวม      src/EditorScreen.js  หน้าเขียน
+src/TrashScreen.js  ถังขยะ       src/Checklist.js     รายการติ๊ก
+src/db.js           คำสั่ง SQL    src/saver.js         บันทึกอัตโนมัติ
+src/notes.js        ค้นหา จัดกลุ่ม ไฟล์สำรอง
+src/days.js         สีประจำวันและวันที่
 ```
